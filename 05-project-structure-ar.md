@@ -133,14 +133,18 @@ docs/PHASE_REPORTS/PHASE_03_BUILD.md , PHASE_03_CHECK.md
 ### المرحلة 04 — الطلاب والأماكن والمجموعات والمساعدون
 
 ```text
-supabase/migrations/0008_locations_groups.sql
-supabase/migrations/0009_students_profiles.sql
-supabase/migrations/0010_assistants_permissions.sql
-supabase/migrations/0011_rls_students_groups.sql
+# الترقيم الفعلي بعد الإزاحة (R-46 + R-48): 0012–0015 للبنية، و0016–0018 للإصلاح والعروض.
+supabase/migrations/0012_locations_groups.sql
+supabase/migrations/0013_students_profiles.sql
+supabase/migrations/0014_assistants_permissions.sql
+supabase/migrations/0015_rls_students_groups.sql
+supabase/migrations/0016_owner_membership.sql        # إضافة ٠٤: عضوية المالك (H-01)
+supabase/migrations/0017_students_groups_flows.sql   # إضافة ٠٤: تحويل/أرشفة/تعديل (H-04، M-05)
+supabase/migrations/0018_teacher_views.sql           # إضافة ٠٤: عروض قراءة الواجهة
 supabase/functions/students-register/index.js
 supabase/functions/groups-transfer/index.js
 supabase/functions/assistants-permissions/index.js
-public/pages/teacher/dashboard.html      # إضافة موثقة: المهمة ٥ تطلب نموذج لوحة المدرس (G-04)
+public/pages/teacher/dashboard.html      # إضافة موثقة: المهمة ٥ تطلب نموذج لوحة المدرس (G-04) — لم تُنفَّذ في ٠٤
 public/pages/teacher/students.html , student-create.html , student-profile.html
 public/pages/teacher/locations.html , groups.html , group-detail.html
 public/pages/teacher/assistants.html , assistant-permissions.html

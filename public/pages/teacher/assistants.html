@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="دعوة المساعدين وحالة كل مساعد وصلاحياته المختصرة.">
+  <meta name="theme-color" content="#0b3b5a">
+  <meta name="app-version" content="0.4.0">
+  <meta name="minhaj-supabase-url" content="">
+  <meta name="minhaj-supabase-key" content="">
+  <title>مِنهاج — المساعدون</title>
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="../../assets/css/app.css">
+</head>
+<body data-page-depth="nested" data-page="teacher-assistants" data-requires-auth="true" data-role-label="مساحة المدرس">
+  <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+  <p class="visually-hidden-mh" data-live-region role="status" aria-live="polite"></p>
+
+  <div data-component="navbar"></div>
+
+  <div class="app-shell">
+    <div data-component="sidebar"></div>
+
+    <div class="app-main">
+      <main id="main" class="app-content">
+        <h1>المساعدون</h1>
+
+        <p class="text-danger-mh" data-list-error role="alert" hidden></p>
+
+        <section class="card-mh" aria-labelledby="invite-heading">
+          <h2 class="card-mh__title" id="invite-heading">دعوة مساعد</h2>
+          <p class="text-muted-mh">
+            الدعوة برابط أحادي الاستخدام يُعرض مرة واحدة. الصلاحيات تُمنح بعد التفعيل من صفحة «الصلاحيات».
+          </p>
+          <form data-form="invite-assistant" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="field">
+                  <label class="field__label" for="assistant-phone">رقم الهاتف</label>
+                  <input class="field__control" id="assistant-phone" name="phone" type="tel" inputmode="tel" required autocomplete="off">
+                </div>
+              </div>
+            </div>
+            <p class="text-danger-mh" data-form-error role="alert" hidden></p>
+            <button class="btn-mh" type="submit">إنشاء الدعوة</button>
+          </form>
+          <div class="alert alert-warning mt-3" data-invite-result role="status" hidden></div>
+        </section>
+
+        <section class="card-mh" aria-labelledby="list-heading">
+          <h2 class="card-mh__title" id="list-heading">مساعديّ</h2>
+          <div class="table-wrap">
+            <table class="table-mh">
+              <thead>
+                <tr>
+                  <th scope="col">الاسم</th>
+                  <th scope="col">هاتف</th>
+                  <th scope="col">الحالة</th>
+                  <th scope="col">الصلاحيات</th>
+                  <th scope="col">منذ</th>
+                  <th scope="col">إجراء</th>
+                </tr>
+              </thead>
+              <tbody data-assistants-body></tbody>
+            </table>
+          </div>
+          <p class="text-muted-mh" data-assistants-empty hidden>لا مساعدين بعد.</p>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        مِنهاج · الإصدار 0.4.0 · <span class="tnum" data-current-year></span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../../assets/vendor/supabase/supabase.umd.js"></script>
+  <script type="module" src="../../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="أماكن ومواد وصفوف ككيانات مستقلة داخل مساحة المدرس، بلا حذف.">
+  <meta name="theme-color" content="#0b3b5a">
+  <meta name="app-version" content="0.4.0">
+  <meta name="minhaj-supabase-url" content="">
+  <meta name="minhaj-supabase-key" content="">
+  <title>مِنهاج — الأماكن والمواد والصفوف</title>
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="../../assets/css/app.css">
+</head>
+<body data-page-depth="nested" data-page="teacher-locations" data-requires-auth="true" data-role-label="مساحة المدرس">
+  <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+  <p class="visually-hidden-mh" data-live-region role="status" aria-live="polite"></p>
+
+  <div data-component="navbar"></div>
+
+  <div class="app-shell">
+    <div data-component="sidebar"></div>
+
+    <div class="app-main">
+      <main id="main" class="app-content">
+        <h1>الأماكن والمواد والصفوف</h1>
+
+        <p class="text-danger-mh" data-list-error role="alert" hidden></p>
+
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <div class="field mb-0">
+            <label class="field__label" for="filter-q">بحث بالاسم</label>
+            <input class="field__control" id="filter-q" type="search" data-filter="q" autocomplete="off">
+          </div>
+          <label class="field mb-0">
+            <input type="checkbox" data-filter="archived">
+            <span>إظهار المؤرشف</span>
+          </label>
+        </div>
+
+        <section class="card-mh" aria-labelledby="loc-heading">
+          <h2 class="card-mh__title" id="loc-heading">الأماكن</h2>
+          <form data-form="create-locations" class="row g-2" novalidate>
+            <div class="col-md-5">
+              <div class="field">
+                <label class="field__label" for="loc-name">اسم المكان</label>
+                <input class="field__control" id="loc-name" name="name" type="text" maxlength="80" required autocomplete="off">
+              </div>
+            </div>
+            <div class="col-md-5">
+              <div class="field">
+                <label class="field__label" for="loc-address">العنوان (اختياري)</label>
+                <input class="field__control" id="loc-address" name="address" type="text" maxlength="200" autocomplete="off">
+              </div>
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+              <button class="btn-mh" type="submit">إضافة</button>
+            </div>
+            <p class="text-danger-mh" data-form-error role="alert" hidden></p>
+          </form>
+          <div class="table-wrap mt-3">
+            <table class="table-mh">
+              <thead><tr><th scope="col">الاسم</th><th scope="col">العنوان</th><th scope="col">الحالة</th><th scope="col">إجراء</th></tr></thead>
+              <tbody data-locations-body></tbody>
+            </table>
+          </div>
+          <p class="text-muted-mh" data-locations-empty hidden>لا أماكن بعد.</p>
+        </section>
+
+        <section class="card-mh" aria-labelledby="sub-heading">
+          <h2 class="card-mh__title" id="sub-heading">المواد</h2>
+          <form data-form="create-subjects" class="row g-2" novalidate>
+            <div class="col-md-10">
+              <div class="field">
+                <label class="field__label" for="sub-name">اسم المادة</label>
+                <input class="field__control" id="sub-name" name="name" type="text" maxlength="80" required autocomplete="off">
+              </div>
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+              <button class="btn-mh" type="submit">إضافة</button>
+            </div>
+            <p class="text-danger-mh" data-form-error role="alert" hidden></p>
+          </form>
+          <div class="table-wrap mt-3">
+            <table class="table-mh">
+              <thead><tr><th scope="col">الاسم</th><th scope="col">العنوان</th><th scope="col">الحالة</th><th scope="col">إجراء</th></tr></thead>
+              <tbody data-subjects-body></tbody>
+            </table>
+          </div>
+          <p class="text-muted-mh" data-subjects-empty hidden>لا مواد بعد.</p>
+        </section>
+
+        <section class="card-mh" aria-labelledby="grade-heading">
+          <h2 class="card-mh__title" id="grade-heading">الصفوف الدراسية</h2>
+          <form data-form="create-grades" class="row g-2" novalidate>
+            <div class="col-md-10">
+              <div class="field">
+                <label class="field__label" for="grade-name">اسم الصف</label>
+                <input class="field__control" id="grade-name" name="name" type="text" maxlength="80" required autocomplete="off">
+              </div>
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+              <button class="btn-mh" type="submit">إضافة</button>
+            </div>
+            <p class="text-danger-mh" data-form-error role="alert" hidden></p>
+          </form>
+          <div class="table-wrap mt-3">
+            <table class="table-mh">
+              <thead><tr><th scope="col">الاسم</th><th scope="col">العنوان</th><th scope="col">الحالة</th><th scope="col">إجراء</th></tr></thead>
+              <tbody data-grades-body></tbody>
+            </table>
+          </div>
+          <p class="text-muted-mh" data-grades-empty hidden>لا صفوف بعد.</p>
+        </section>
+
+        <p class="text-muted-mh">الأرشفة بدل الحذف: الاسم يبقى مرتبطًا بالمجموعات والطلاب والتاريخ.</p>
+      </main>
+
+      <footer class="app-footer">
+        مِنهاج · الإصدار 0.4.0 · <span class="tnum" data-current-year></span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../../assets/vendor/supabase/supabase.umd.js"></script>
+  <script type="module" src="../../assets/js/app.js"></script>
+</body>
+</html>

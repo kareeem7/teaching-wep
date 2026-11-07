@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ملف طالب واحد: تعديل، أرشفة، دعوة ربط، وعضوية مجموعات بتاريخها.">
+  <meta name="theme-color" content="#0b3b5a">
+  <meta name="app-version" content="0.4.0">
+  <meta name="minhaj-supabase-url" content="">
+  <meta name="minhaj-supabase-key" content="">
+  <title>مِنهاج — ملف الطالب</title>
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="../../assets/css/app.css">
+</head>
+<body data-page-depth="nested" data-page="teacher-student-profile" data-requires-auth="true" data-role-label="مساحة المدرس">
+  <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+  <p class="visually-hidden-mh" data-live-region role="status" aria-live="polite"></p>
+
+  <div data-component="navbar"></div>
+
+  <div class="app-shell">
+    <div data-component="sidebar"></div>
+
+    <div class="app-main">
+      <main id="main" class="app-content">
+        <h1 data-student-name>ملف الطالب</h1>
+
+        <p class="text-danger-mh" data-profile-error role="alert" hidden></p>
+        <p class="text-muted-mh" data-student-meta></p>
+
+        <section class="card-mh" aria-labelledby="edit-heading">
+          <h2 class="card-mh__title" id="edit-heading">تعديل البيانات</h2>
+          <form data-form="edit-student" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="field">
+                  <label class="field__label" for="edit-name">الاسم</label>
+                  <input class="field__control" id="edit-name" name="full_name" type="text" maxlength="120" autocomplete="off">
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="field">
+                  <label class="field__label" for="edit-phone">هاتف الطالب</label>
+                  <input class="field__control" id="edit-phone" name="phone_e164" type="tel" inputmode="tel" autocomplete="off">
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="field">
+                  <label class="field__label" for="edit-guardian">هاتف ولي الأمر</label>
+                  <input class="field__control" id="edit-guardian" name="guardian_phone_e164" type="tel" inputmode="tel" autocomplete="off">
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="field">
+                  <label class="field__label" for="edit-notes">ملاحظات</label>
+                  <textarea class="field__control" id="edit-notes" name="notes" rows="2" maxlength="2000"></textarea>
+                </div>
+              </div>
+            </div>
+            <p class="text-danger-mh" data-form-error role="alert" hidden></p>
+            <button class="btn-mh" type="submit">حفظ التعديل</button>
+          </form>
+        </section>
+
+        <section class="card-mh" aria-labelledby="link-heading">
+          <h2 class="card-mh__title" id="link-heading">ربط الحساب</h2>
+          <p class="text-muted-mh">دعوة الربط تُربط الطالب بحسابه؛ الرابط يُعرض مرة واحدة وينتهي بعد ٧٢ ساعة.</p>
+          <button class="btn-mh btn-mh--ghost" type="button" data-action="link-invitation">إنشاء رابط الربط</button>
+          <div class="alert alert-warning mt-3" data-link-result role="status" hidden></div>
+        </section>
+
+        <section class="card-mh" aria-labelledby="groups-heading">
+          <h2 class="card-mh__title" id="groups-heading">المجموعات الحالية</h2>
+          <ul data-student-groups></ul>
+          <h3 class="card-mh__title">تاريخ العضويات</h3>
+          <p class="text-muted-mh">التحويل لا يمحو الماضي: كل عضوية سابقة تظهر بتاريخ إغلاقها.</p>
+          <ul data-membership-history></ul>
+        </section>
+
+        <section class="card-mh" aria-labelledby="danger-heading">
+          <h2 class="card-mh__title" id="danger-heading">أرشفة</h2>
+          <p class="text-muted-mh">الأرشفة تُخفي الطالب من القوائم وتُغلق عضوياته، ولا تحذف أي بيانات.</p>
+          <button class="btn-mh btn-mh--ghost" type="button" data-action="archive-student">أرشفة الطالب</button>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        مِنهاج · الإصدار 0.4.0 · <span class="tnum" data-current-year></span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../../assets/vendor/supabase/supabase.umd.js"></script>
+  <script type="module" src="../../assets/js/app.js"></script>
+</body>
+</html>

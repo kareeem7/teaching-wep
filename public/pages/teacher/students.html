@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="قائمة طلاب المساحة مع بحث وفلاتر وترقيم، والبيانات محكومة بـRLS.">
+  <meta name="theme-color" content="#0b3b5a">
+  <meta name="app-version" content="0.4.0">
+  <meta name="minhaj-supabase-url" content="">
+  <meta name="minhaj-supabase-key" content="">
+  <title>مِنهاج — الطلاب</title>
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="../../assets/css/app.css">
+</head>
+<body data-page-depth="nested" data-page="teacher-students" data-requires-auth="true" data-role-label="مساحة المدرس">
+  <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+  <p class="visually-hidden-mh" data-live-region role="status" aria-live="polite"></p>
+
+  <div data-component="navbar"></div>
+
+  <div class="app-shell">
+    <div data-component="sidebar"></div>
+
+    <div class="app-main">
+      <main id="main" class="app-content">
+        <h1>الطلاب</h1>
+
+        <p class="text-danger-mh" data-list-error role="alert" hidden></p>
+
+        <section class="card-mh" aria-labelledby="list-heading">
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-2">
+            <h2 class="card-mh__title mb-0" id="list-heading">قائمة الطلاب</h2>
+            <a class="btn-mh" href="../../pages/teacher/student-create.html">تسجيل طالب</a>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <div class="field mb-0">
+              <label class="field__label" for="filter-q">بحث</label>
+              <input class="field__control" id="filter-q" type="search" data-filter="q"
+                     placeholder="اسم أو كود أو هاتف" autocomplete="off">
+            </div>
+            <div class="field mb-0">
+              <label class="field__label" for="filter-status">الحالة</label>
+              <select class="field__control" id="filter-status" data-filter="status">
+                <option value="">الكل</option>
+                <option value="pending_link">بانتظار الربط</option>
+                <option value="active">مرتبط</option>
+                <option value="archived">مؤرشف</option>
+              </select>
+            </div>
+            <div class="field mb-0">
+              <label class="field__label" for="filter-grade">الصف</label>
+              <select class="field__control" id="filter-grade" data-filter="grade">
+                <option value="">كل الصفوف</option>
+              </select>
+            </div>
+          </div>
+
+          <p class="text-muted-mh mt-3" data-students-count></p>
+
+          <div class="table-wrap">
+            <table class="table-mh">
+              <thead>
+                <tr>
+                  <th scope="col">الطالب</th>
+                  <th scope="col">الكود</th>
+                  <th scope="col">الهاتف</th>
+                  <th scope="col">الصف</th>
+                  <th scope="col">الحالة</th>
+                  <th scope="col">تاريخ التسجيل</th>
+                </tr>
+              </thead>
+              <tbody data-students-body></tbody>
+            </table>
+          </div>
+
+          <p class="text-muted-mh" data-students-empty hidden>لا طلاب مطابقون. جرّب تغيير الفلتر أو سجّل طالبًا جديدًا.</p>
+
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <button class="btn-mh btn-mh--ghost" type="button" data-action="prev-page">السابق</button>
+            <span class="text-muted-mh" data-pagination></span>
+            <button class="btn-mh btn-mh--ghost" type="button" data-action="next-page">التالي</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        مِنهاج · الإصدار 0.4.0 · <span class="tnum" data-current-year></span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../../assets/vendor/supabase/supabase.umd.js"></script>
+  <script type="module" src="../../assets/js/app.js"></script>
+</body>
+</html>

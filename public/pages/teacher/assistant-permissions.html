@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="منح صلاحيات أفعال ومجموعات مستقلة مع مراجعة قبل الحفظ.">
+  <meta name="theme-color" content="#0b3b5a">
+  <meta name="app-version" content="0.4.0">
+  <meta name="minhaj-supabase-url" content="">
+  <meta name="minhaj-supabase-key" content="">
+  <title>مِنهاج — صلاحيات المساعد</title>
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="../../assets/css/app.css">
+</head>
+<body data-page-depth="nested" data-page="teacher-assistant-permissions" data-requires-auth="true" data-role-label="مساحة المدرس">
+  <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+  <p class="visually-hidden-mh" data-live-region role="status" aria-live="polite"></p>
+
+  <div data-component="navbar"></div>
+
+  <div class="app-shell">
+    <div data-component="sidebar"></div>
+
+    <div class="app-main">
+      <main id="main" class="app-content">
+        <h1>صلاحيات <span data-assistant-name>المساعد</span></h1>
+
+        <p class="text-danger-mh" data-permissions-error role="alert" hidden></p>
+
+        <section class="card-mh" aria-labelledby="matrix-heading">
+          <h2 class="card-mh__title" id="matrix-heading">الأفعال والمجموعات</h2>
+          <p class="text-muted-mh">
+            كل فعل يُمنح على مجموعات محددة. فعّل الفعل ثم اختر مجموعاته؛ بلا مجموعات لا يُمنح الفعل.
+          </p>
+          <div data-permissions-matrix></div>
+        </section>
+
+        <section class="card-mh" aria-labelledby="save-heading">
+          <h2 class="card-mh__title" id="save-heading">مراجعة قبل الحفظ</h2>
+          <p class="text-muted-mh">المعاينة تحسب الفرق على الخادم بلا أي كتابة.</p>
+          <div class="d-flex gap-2">
+            <button class="btn-mh btn-mh--ghost" type="button" data-action="preview">معاينة الفرق</button>
+            <button class="btn-mh" type="button" data-action="save">حفظ الصلاحيات</button>
+          </div>
+          <div class="alert alert-info mt-3" data-preview-result role="status" hidden></div>
+        </section>
+
+        <section class="card-mh" aria-labelledby="status-heading">
+          <h2 class="card-mh__title" id="status-heading">حالة المساعد</h2>
+          <p class="text-muted-mh">الإيقاف والسحب يسريان على الطلبات التالية فورًا. السحب يحتاج سببًا.</p>
+          <form data-form="assistant-status" novalidate>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <div class="field">
+                  <label class="field__label" for="status-select">الحالة</label>
+                  <select class="field__control" id="status-select" name="status">
+                    <option value="active">نشط</option>
+                    <option value="suspended">موقوف</option>
+                    <option value="revoked">مسحوب</option>
+                  </select>
+                </div>
+              </div>
+              <div class="col-md-8">
+                <div class="field">
+                  <label class="field__label" for="status-reason">السبب (إلزامي للسحب)</label>
+                  <input class="field__control" id="status-reason" name="reason" type="text" maxlength="300" autocomplete="off">
+                </div>
+              </div>
+            </div>
+            <p class="text-danger-mh" data-form-error role="alert" hidden></p>
+            <button class="btn-mh" type="submit">تحديث الحالة</button>
+          </form>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        مِنهاج · الإصدار 0.4.0 · <span class="tnum" data-current-year></span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../../assets/vendor/supabase/supabase.umd.js"></script>
+  <script type="module" src="../../assets/js/app.js"></script>
+</body>
+</html>

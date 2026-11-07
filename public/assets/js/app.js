@@ -126,9 +126,18 @@ export async function bootstrap() {
   if (doc.body.dataset.roleLabel) {
     const page = doc.body.dataset.page ?? '';
     const isAdmin = page.startsWith('admin-');
+    const isTeacher = page.startsWith('teacher-');
     renderSidebar({
       title: doc.body.dataset.roleLabel,
-      links: isAdmin
+      links: isTeacher
+        ? [
+            { label: 'الطلاب', href: `${base}pages/teacher/students.html`, current: page === 'teacher-students' || page === 'teacher-student-create' || page === 'teacher-student-profile' },
+            { label: 'المجموعات', href: `${base}pages/teacher/groups.html`, current: page === 'teacher-groups' || page === 'teacher-group-detail' },
+            { label: 'الأماكن والمواد', href: `${base}pages/teacher/locations.html`, current: page === 'teacher-locations' },
+            { label: 'المساعدون', href: `${base}pages/teacher/assistants.html`, current: page === 'teacher-assistants' || page === 'teacher-assistant-permissions' },
+            { label: 'الرئيسية', href: `${base}index.html` },
+          ]
+        : isAdmin
         ? [
             { label: 'نظرة عامة', href: `${base}pages/admin/dashboard.html`, current: page === 'admin-dashboard' },
             { label: 'المدرسون', href: `${base}pages/admin/teachers.html`, current: page === 'admin-teachers' || page === 'admin-teacher-detail' },
@@ -244,6 +253,46 @@ export async function initPage(doc = document) {
     const { initAdminAuditPage } = await import('./admin/audit.js');
     await initAdminAuditPage();
     return 'admin-audit';
+  }
+  if (page === 'teacher-students') {
+    const { initStudentsPage } = await import('./teacher/students.js');
+    await initStudentsPage();
+    return 'teacher-students';
+  }
+  if (page === 'teacher-student-create') {
+    const { initStudentCreatePage } = await import('./teacher/students.js');
+    await initStudentCreatePage();
+    return 'teacher-student-create';
+  }
+  if (page === 'teacher-student-profile') {
+    const { initStudentProfilePage } = await import('./teacher/students.js');
+    await initStudentProfilePage();
+    return 'teacher-student-profile';
+  }
+  if (page === 'teacher-locations') {
+    const { initLocationsPage } = await import('./teacher/locations.js');
+    await initLocationsPage();
+    return 'teacher-locations';
+  }
+  if (page === 'teacher-groups') {
+    const { initGroupsPage } = await import('./teacher/groups.js');
+    await initGroupsPage();
+    return 'teacher-groups';
+  }
+  if (page === 'teacher-group-detail') {
+    const { initGroupDetailPage } = await import('./teacher/groups.js');
+    await initGroupDetailPage();
+    return 'teacher-group-detail';
+  }
+  if (page === 'teacher-assistants') {
+    const { initAssistantsPage } = await import('./teacher/assistants.js');
+    await initAssistantsPage();
+    return 'teacher-assistants';
+  }
+  if (page === 'teacher-assistant-permissions') {
+    const { initAssistantPermissionsPage } = await import('./teacher/assistants.js');
+    await initAssistantPermissionsPage();
+    return 'teacher-assistant-permissions';
   }
   if (page === 'notifications') {
     const { initNotificationsPage } = await import('./notifications.js');

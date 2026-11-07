@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="تسجيل طالب محلي؛ التحقق والتنبيه بالتكرار في الخادم، بلا دمج تلقائي.">
+  <meta name="theme-color" content="#0b3b5a">
+  <meta name="app-version" content="0.4.0">
+  <meta name="minhaj-supabase-url" content="">
+  <meta name="minhaj-supabase-key" content="">
+  <title>مِنهاج — تسجيل طالب</title>
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="../../assets/css/app.css">
+</head>
+<body data-page-depth="nested" data-page="teacher-student-create" data-requires-auth="true" data-role-label="مساحة المدرس">
+  <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+  <p class="visually-hidden-mh" data-live-region role="status" aria-live="polite"></p>
+
+  <div data-component="navbar"></div>
+
+  <div class="app-shell">
+    <div data-component="sidebar"></div>
+
+    <div class="app-main">
+      <main id="main" class="app-content">
+        <h1>تسجيل طالب</h1>
+
+        <section class="card-mh" aria-labelledby="create-heading">
+          <h2 class="card-mh__title" id="create-heading">بيانات الطالب</h2>
+          <p class="text-muted-mh">
+            الطالب قد يُسجَّل بلا حساب ويبقى «بانتظار الربط» حتى يقبل دعوة الربط من ملفه.
+            يحتاج رقمًا واحدًا على الأقل: رقم الطالب أو رقم ولي الأمر.
+          </p>
+
+          <form data-form="create-student" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="field">
+                  <label class="field__label" for="full_name">الاسم</label>
+                  <input class="field__control" id="full_name" name="full_name" type="text"
+                         minlength="2" maxlength="120" required autocomplete="off">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="field">
+                  <label class="field__label" for="local_code">الكود المحلي</label>
+                  <input class="field__control" id="local_code" name="local_code" type="text"
+                         maxlength="10" required autocomplete="off" placeholder="AB123456">
+                  <p class="field__hint">حروف لاتينية ثم أرقام، فريد داخل مساحتك.</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="field">
+                  <label class="field__label" for="phone">هاتف الطالب</label>
+                  <input class="field__control" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="off">
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="field">
+                  <label class="field__label" for="guardian_phone">هاتف ولي الأمر</label>
+                  <input class="field__control" id="guardian_phone" name="guardian_phone" type="tel"
+                         inputmode="tel" autocomplete="off">
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="field">
+                  <label class="field__label" for="grade_id">الصف الدراسي</label>
+                  <select class="field__control" id="grade_id" name="grade_id" data-field="grade_id">
+                    <option value="">بدون صف</option>
+                  </select>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="field">
+                  <label class="field__label" for="notes">ملاحظات (اختياري)</label>
+                  <textarea class="field__control" id="notes" name="notes" rows="3" maxlength="2000"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-danger-mh" data-form-error role="alert" hidden></p>
+            <button class="btn-mh" type="submit">تسجيل</button>
+          </form>
+
+          <div class="alert alert-success mt-3" data-create-result role="status" hidden></div>
+          <p class="text-muted-mh mt-2">
+            تشابه الهاتف <strong>لا يدمج</strong> الطلاب. الخادم يعيد تنبيهًا بالمرشّحين فقط، والقرار لك.
+          </p>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        مِنهاج · الإصدار 0.4.0 · <span class="tnum" data-current-year></span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../../assets/vendor/supabase/supabase.umd.js"></script>
+  <script type="module" src="../../assets/js/app.js"></script>
+</body>
+</html>
