@@ -1,4 +1,48 @@
-# مِنهاج
+# Menhag (مِنهاج)
+
+A platform for private teachers in Egypt. They run groups of students, take attendance, record
+grades and exam results, and keep lesson material — usually split across a notebook, a WhatsApp
+group and a spreadsheet. Menhag puts it in one place.
+
+Not a course marketplace. Not a multi-branch school management system. One teacher, their
+groups, their students.
+
+## Status
+
+Phase 01 — the foundation. The static front end and the quality gate work: ESLint, Stylelint,
+HTMLHint, unit tests and Playwright. Auth, the database layer and the academic features are not
+built yet, and this README says so instead of showing screenshots of things that don't run.
+
+## How it's put together
+
+```
+public/                 served as-is, no build step
+  index.html
+  pages/health.html     browser-side checks
+  pages/auth/           login shell (wired up in phase 02)
+  pages/errors/         403 · 404 · 500
+  assets/css/app.css    design tokens
+  assets/js/            config · supabase-client · auth-guard · ui · app
+```
+
+The front end is deliberately boring: no framework, no bundler. That keeps the first phase
+reviewable and means the Supabase layer can land without rewriting everything.
+
+## Commands
+
+| command | what it does |
+|---|---|
+| `npm run serve` | static server on :4173 |
+| `npm run lint` | ESLint + Stylelint + HTMLHint |
+| `npm run test:unit` | unit tests (node:test) |
+| `npm run test:e2e` | Playwright (needs Chromium installed) |
+| `npm run check` | lint + unit tests |
+
+Decisions and their reasoning live in `docs/DECISIONS.md`; the roadmap is in `docs/PROJECT_STATE.md`.
+
+---
+
+## التشغيل السريع (عربي)
 
 منصة تساعد المدرّس على إدارة طلابه ومجموعاته وحضوره ودرجاته ودروسه وامتحاناته.
 ليست سوق كورسات، وليست نظام إدارة سناتر متعدد الإدارات.
